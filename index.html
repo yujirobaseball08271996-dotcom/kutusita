@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>東洋医学で1週間コーデ！五行色体表インフォグラフィック</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts (Noto Sans JP) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Font Application */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F3F4F6; /* Light Grey Background */
+            color: #1F2937; /* Dark Grey Text */
+        }
+
+        /* Chart Container Styling - MANDATORY for Responsiveness */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Max width to prevent stretching */
+            height: 300px;    /* Base height */
+            max-height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Card Hover Effects */
+        .day-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white py-12 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-black mb-4 tracking-tight">
+                今日のラッキーカラーは？<br>
+                <span class="text-yellow-300">東洋医学</span>で1週間コーデ！🎨
+            </h1>
+            <p class="text-lg md:text-xl font-bold opacity-90 mb-6">
+                〜鍼灸師が教える「推し色」体調管理術〜
+            </p>
+            <div class="inline-block bg-white text-violet-600 font-bold py-2 px-6 rounded-full shadow-md animate-bounce">
+                中高生必見！👀
+            </div>
+        </div>
+    </header>
+
+    <!-- Intro Section -->
+    <section class="max-w-5xl mx-auto py-12 px-4">
+        <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 text-center border-t-8 border-violet-400">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-800">🤔 なんで月曜日はダルいの？</h2>
+            <p class="text-lg leading-relaxed text-gray-600 mb-8">
+                「なんとなく調子が悪い…」そんな時は色のパワーを借りよう！<br>
+                東洋医学には<b>「五行（ごぎょう）」</b>という考え方があって、自然界のすべてのものを<b>「5つのチーム」</b>に分けて考えるんだ。<br>
+                実は、曜日ごとの<b>「漢字」</b>がそのヒントになっているって知ってた？
+            </p>
+            
+            <!-- Visualization: Weekly Energy Rhythm -->
+            <div class="mt-8">
+                <h3 class="text-xl font-bold text-violet-600 mb-4">📈 1週間のエネルギーリズム予想図</h3>
+                <p class="text-sm text-gray-500 mb-4">曜日の性質に合わせると、こんなリズムで過ごすのが自然かも？</p>
+                <div class="chart-container">
+                    <canvas id="weeklyRhythmChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content: Daily Breakdown -->
+    <main class="max-w-6xl mx-auto py-8 px-4 grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- MONDAY -->
+        <article class="day-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-yellow-300">
+            <div class="bg-yellow-300 p-4 flex items-center justify-between">
+                <h3 class="text-2xl font-black text-yellow-900">月曜日 (Moon)</h3>
+                <span class="text-4xl">🌕</span>
+            </div>
+            <div class="p-6">
+                <div class="mb-4">
+                    <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full font-bold mb-2">Team: 土 (Earth/Moon)</span>
+                    <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full font-bold mb-2">Organ: 胃腸 (Stomach)</span>
+                    <h4 class="text-xl font-bold mb-2 text-gray-800">休み明けのダルさをケア！</h4>
+                    <p class="text-gray-600 text-sm mb-4">
+                        月曜日はお月様のように優しく輝く<b>「黄色」</b>がラッキーカラー。<br>
+                        日曜に食べすぎちゃった？黄色は<b>「胃腸」</b>をいたわる色だよ。
+                    </p>
+                </div>
+                <!-- Chart: Monday Composition -->
+                <div class="chart-container" style="height: 250px;">
+                    <canvas id="mondayChart"></canvas>
+                </div>
+                <div class="mt-4 bg-yellow-50 p-3 rounded-lg text-center">
+                    <p class="font-bold text-yellow-800">🍌 おすすめアクション</p>
+                    <p class="text-sm text-gray-700">バナナや卵料理でスタート！</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- TUESDAY -->
+        <article class="day-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-red-500">
+            <div class="bg-red-500 p-4 flex items-center justify-between">
+                <h3 class="text-2xl font-black text-white">火曜日 (Fire)</h3>
+                <span class="text-4xl">🔥</span>
+            </div>
+            <div class="p-6">
+                <div class="mb-4">
+                    <span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-bold mb-2">Team: 火 (Fire)</span>
+                    <span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-bold mb-2">Organ: 心 (Heart)</span>
+                    <h4 class="text-xl font-bold mb-2 text-gray-800">やる気スイッチON！</h4>
+                    <p class="text-gray-600 text-sm mb-4">
+                        エンジン全開の火曜日は燃える<b>「赤」</b>。<br>
+                        <b>「心（ハート）」</b>にエネルギーをチャージして、部活も勉強も情熱的に！
+                    </p>
+                </div>
+                <!-- Chart: Tuesday Motivation -->
+                <div class="chart-container" style="height: 250px;">
+                    <canvas id="tuesdayChart"></canvas>
+                </div>
+                <div class="mt-4 bg-red-50 p-3 rounded-lg text-center">
+                    <p class="font-bold text-red-800">🎒 おすすめコーデ</p>
+                    <p class="text-sm text-gray-700">赤い小物やスニーカーでアクセント！</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- WEDNESDAY -->
+        <article class="day-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-gray-800">
+            <div class="bg-gray-800 p-4 flex items-center justify-between">
+                <h3 class="text-2xl font-black text-white">水曜日 (Water)</h3>
+                <span class="text-4xl">💧</span>
+            </div>
+            <div class="p-6">
+                <div class="mb-4">
+                    <span class="inline-block bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded-full font-bold mb-2">Team: 水 (Water)</span>
+                    <span class="inline-block bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded-full font-bold mb-2">Organ: 腎 (Kidney)</span>
+                    <h4 class="text-xl font-bold mb-2 text-gray-800">静かにパワーを溜める日</h4>
+                    <p class="text-gray-600 text-sm mb-4">
+                        週の真ん中、疲れが出始めたらクールな<b>「黒」</b>。<br>
+                        <b>「腎」</b>はエネルギーの源。深い海のように静かに回復しよう。
+                    </p>
+                </div>
+                <!-- Chart: Wednesday Battery -->
+                <div class="chart-container" style="height: 250px;">
+                    <canvas id="wednesdayChart"></canvas>
+                </div>
+                <div class="mt-4 bg-gray-100 p-3 rounded-lg text-center">
+                    <p class="font-bold text-gray-800">🍙 おすすめフード</p>
+                    <p class="text-sm text-gray-700">海苔、黒ごま、黒豆茶でチャージ！</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- THURSDAY -->
+        <article class="day-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-blue-500">
+            <div class="bg-blue-500 p-4 flex items-center justify-between">
+                <h3 class="text-2xl font-black text-white">木曜日 (Wood)</h3>
+                <span class="text-4xl">🌲</span>
+            </div>
+            <div class="p-6">
+                <div class="mb-4">
+                    <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-bold mb-2">Team: 木 (Wood)</span>
+                    <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-bold mb-2">Organ: 肝 (Liver)</span>
+                    <h4 class="text-xl font-bold mb-2 text-gray-800">イライラ解消・リラックス</h4>
+                    <p class="text-gray-600 text-sm mb-4">
+                        「あと少し…」でイライラしてない？<b>「青・緑」</b>はストレス発散カラー。<br>
+                        <b>「肝」</b>をいたわって、木のようにのびのび深呼吸。
+                    </p>
+                </div>
+                <!-- Chart: Thursday Stress vs Growth -->
+                <div class="chart-container" style="height: 250px;">
+                    <canvas id="thursdayChart"></canvas>
+                </div>
+                <div class="mt-4 bg-blue-50 p-3 rounded-lg text-center">
+                    <p class="font-bold text-blue-800">👀 おすすめアクション</p>
+                    <p class="text-sm text-gray-700">空を見上げたり、観葉植物を眺めよう！</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- FRIDAY (Spans 2 columns on desktop) -->
+        <article class="day-card md:col-span-2 bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-gray-300">
+            <div class="bg-gray-100 p-4 flex items-center justify-between">
+                <h3 class="text-2xl font-black text-gray-800">金曜日 (Metal)</h3>
+                <span class="text-4xl">🪙</span>
+            </div>
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div>
+                    <span class="inline-block bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full font-bold mb-2">Team: 金 (Metal)</span>
+                    <span class="inline-block bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full font-bold mb-2">Organ: 肺 (Lung)</span>
+                    <h4 class="text-xl font-bold mb-2 text-gray-800">1週間をクリアに締めくくる</h4>
+                    <p class="text-gray-600 text-sm mb-4">
+                        キラッと輝く<b>「白」</b>は清潔と決断の色。<br>
+                        <b>「肺」</b>は呼吸とバリア機能の象徴。週末に向けて気持ちをリセット！<br>
+                        白いシャツやマスクで清潔感をプラスして、スッキリした気分でラストスパート。
+                    </p>
+                    <div class="mt-4 bg-white border border-gray-200 p-3 rounded-lg text-center shadow-sm">
+                        <p class="font-bold text-gray-500">✨ おすすめアイテム</p>
+                        <p class="text-sm text-gray-700">シルバーアクセや白いスニーカー</p>
+                    </div>
+                </div>
+                <!-- Chart: Friday Clarity -->
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="fridayChart"></canvas>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Deep Dive: The Logic -->
+    <section class="max-w-4xl mx-auto py-12 px-4">
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-center mb-8 text-violet-600">🎓 曜日の漢字は「チーム名」だった！？</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        火・水・木・金・土…。<br>
+                        これらはただの名前じゃなくて、東洋医学で考える<b>「自然界の5つのチーム」</b>のことなんだ。<br>
+                        それぞれのチームには、担当する<b>「色」</b>と<b>「体のパーツ」</b>が決まっているよ。
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center p-2 bg-red-50 rounded-lg">
+                            <span class="text-2xl mr-3">🔥</span>
+                            <div>
+                                <span class="font-bold text-red-600">火曜日 = 火のチーム</span>
+                                <p class="text-xs text-gray-500">熱い・赤い・心臓（ポンプ）</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center p-2 bg-blue-50 rounded-lg">
+                            <span class="text-2xl mr-3">🌲</span>
+                            <div>
+                                <span class="font-bold text-blue-600">木曜日 = 木のチーム</span>
+                                <p class="text-xs text-gray-500">伸びる・青い・肝臓（ストレスケア）</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- HTML/CSS Diagram (No SVG) -->
+                <div class="relative h-64 w-full bg-violet-50 rounded-full flex items-center justify-center border-4 border-violet-100">
+                    <!-- Central Text -->
+                    <div class="absolute z-10 bg-white p-4 rounded-full shadow-md text-center">
+                        <p class="font-bold text-violet-600 text-sm">五行<br>CYCLE</p>
+                    </div>
+                    
+                    <!-- Satellites -->
+                    <div class="absolute top-2 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+                        <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold shadow-md">火</div>
+                    </div>
+                    <div class="absolute bottom-12 right-6 flex flex-col items-center">
+                        <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-white font-bold shadow-md">土</div>
+                    </div>
+                    <div class="absolute bottom-12 left-6 flex flex-col items-center">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold shadow-md">木</div>
+                    </div>
+                    <div class="absolute top-16 right-2 flex flex-col items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold shadow-md">金</div>
+                    </div>
+                    <div class="absolute top-16 left-2 flex flex-col items-center">
+                        <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white font-bold shadow-md">水</div>
+                    </div>
+                    
+                    <!-- Decorative Connectors (CSS Borders) -->
+                    <div class="absolute w-48 h-48 border-2 border-dashed border-violet-300 rounded-full animate-spin-slow" style="animation-duration: 20s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Spreadsheet View Section -->
+    <section class="max-w-6xl mx-auto py-12 px-4">
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 flex items-center">
+                <span class="mr-2">📊</span> 五行データ一覧 (スプレッドシート)
+            </h2>
+            <p class="text-sm text-gray-500 mb-4">これまでの情報を表にまとめました。テスト勉強やメモに使ってね！</p>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full border-collapse border border-gray-200 text-sm md:text-base">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-600">
+                            <th class="border border-gray-300 px-4 py-3 text-left w-16">曜日</th>
+                            <th class="border border-gray-300 px-4 py-3 text-left w-20">五行</th>
+                            <th class="border border-gray-300 px-4 py-3 text-left w-24">カラー</th>
+                            <th class="border border-gray-300 px-4 py-3 text-left w-20">臓器</th>
+                            <th class="border border-gray-300 px-4 py-3 text-left">テーマ・意味</th>
+                            <th class="border border-gray-300 px-4 py-3 text-left">おすすめアクション</th>
+                            <th class="border border-gray-300 px-4 py-3 text-center w-24">元気度</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Monday -->
+                        <tr class="bg-yellow-50 hover:bg-yellow-100 transition">
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-yellow-900">月曜</td>
+                            <td class="border border-gray-300 px-4 py-3 text-yellow-800">土 (Earth)</td>
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-yellow-600">🟡 黄</td>
+                            <td class="border border-gray-300 px-4 py-3">胃腸</td>
+                            <td class="border border-gray-300 px-4 py-3">お月様のように優しく。胃腸ケア。</td>
+                            <td class="border border-gray-300 px-4 py-3">バナナ、卵料理</td>
+                            <td class="border border-gray-300 px-4 py-3 text-center font-bold">40%</td>
+                        </tr>
+                        <!-- Tuesday -->
+                        <tr class="bg-red-50 hover:bg-red-100 transition">
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-red-900">火曜</td>
+                            <td class="border border-gray-300 px-4 py-3 text-red-800">火 (Fire)</td>
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-red-600">🔴 赤</td>
+                            <td class="border border-gray-300 px-4 py-3">心 (Heart)</td>
+                            <td class="border border-gray-300 px-4 py-3">エンジン全開！やる気スイッチ。</td>
+                            <td class="border border-gray-300 px-4 py-3">赤い小物、スポーツ</td>
+                            <td class="border border-gray-300 px-4 py-3 text-center font-bold">90%</td>
+                        </tr>
+                        <!-- Wednesday -->
+                        <tr class="bg-gray-50 hover:bg-gray-100 transition">
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-gray-900">水曜</td>
+                            <td class="border border-gray-300 px-4 py-3 text-gray-800">水 (Water)</td>
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-gray-900">⚫ 黒</td>
+                            <td class="border border-gray-300 px-4 py-3">腎 (Kidney)</td>
+                            <td class="border border-gray-300 px-4 py-3">エネルギーの源。静かに充電。</td>
+                            <td class="border border-gray-300 px-4 py-3">海苔、黒ごま、睡眠</td>
+                            <td class="border border-gray-300 px-4 py-3 text-center font-bold">50%</td>
+                        </tr>
+                        <!-- Thursday -->
+                        <tr class="bg-blue-50 hover:bg-blue-100 transition">
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-blue-900">木曜</td>
+                            <td class="border border-gray-300 px-4 py-3 text-blue-800">木 (Wood)</td>
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-blue-600">🔵 青/緑</td>
+                            <td class="border border-gray-300 px-4 py-3">肝 (Liver)</td>
+                            <td class="border border-gray-300 px-4 py-3">スクスク成長。ストレス発散。</td>
+                            <td class="border border-gray-300 px-4 py-3">深呼吸、観葉植物</td>
+                            <td class="border border-gray-300 px-4 py-3 text-center font-bold">70%</td>
+                        </tr>
+                        <!-- Friday -->
+                        <tr class="bg-gray-50 hover:bg-gray-200 transition">
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-gray-900">金曜</td>
+                            <td class="border border-gray-300 px-4 py-3 text-gray-600">金 (Metal)</td>
+                            <td class="border border-gray-300 px-4 py-3 font-bold text-gray-500">⚪ 白</td>
+                            <td class="border border-gray-300 px-4 py-3">肺 (Lung)</td>
+                            <td class="border border-gray-300 px-4 py-3">清潔感と決断。クリアな呼吸。</td>
+                            <td class="border border-gray-300 px-4 py-3">白シャツ、換気</td>
+                            <td class="border border-gray-300 px-4 py-3 text-center font-bold">85%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer class="bg-gray-800 text-white py-12 text-center">
+        <div class="max-w-2xl mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-4">東洋医学、面白そう！と思ったら🏫</h2>
+            <p class="text-gray-300 mb-8">
+                鍼灸学校では、こんな「色と体の関係」も学びます。<br>
+                もっと知りたい人はオープンキャンパスへ遊びに来てね！
+            </p>
+            <button class="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-white font-black py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 text-lg">
+                オープンキャンパス詳細へ GO! 🚀
+            </button>
+            <p class="mt-8 text-xs text-gray-500">
+                ※この五行色体表はイメージしやすいよう、当校独自のアレンジを含んでいます。
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // --- Helper Function: Label Wrapping ---
+        function wrapLabel(label, maxChar = 16) {
+            if (label.length <= maxChar) return label;
+            const words = label.split(''); // Splitting by char for Japanese context if no spaces
+            // Note: For Japanese/Asian languages, splitting by ' ' might not work well. 
+            // Simple chunking strategy for mixed content:
+            const chunks = [];
+            let currentLine = '';
+            
+            // If text contains spaces, split by words
+            if (label.includes(' ')) {
+                const wordsArr = label.split(' ');
+                wordsArr.forEach(word => {
+                    if ((currentLine + word).length > maxChar) {
+                        chunks.push(currentLine);
+                        currentLine = word + ' ';
+                    } else {
+                        currentLine += word + ' ';
+                    }
+                });
+                chunks.push(currentLine.trim());
+                return chunks;
+            }
+            
+            // For strictly Japanese text without spaces
+            for (let i = 0; i < label.length; i += maxChar) {
+                chunks.push(label.substring(i, i + maxChar));
+            }
+            return chunks;
+        }
+
+        // --- Standard Tooltip Config ---
+        const commonPluginConfig = {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    font: { family: "'Noto Sans JP', sans-serif" },
+                    usePointStyle: true,
+                }
+            },
+            tooltip: {
+                backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                titleColor: '#1F2937',
+                bodyColor: '#4B5563',
+                borderColor: '#E5E7EB',
+                borderWidth: 1,
+                padding: 10,
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        // --- Chart 1: Weekly Energy Rhythm (Line Chart) ---
+        const ctxRhythm = document.getElementById('weeklyRhythmChart').getContext('2d');
+        new Chart(ctxRhythm, {
+            type: 'line',
+            data: {
+                labels: ['月 (Mon)', '火 (Tue)', '水 (Wed)', '木 (Thu)', '金 (Fri)'],
+                datasets: [{
+                    label: '体のエネルギーレベル',
+                    data: [40, 90, 50, 70, 85], // Mon: Recovery, Tue: High, Wed: Recharge, Thu: Growing, Fri: Clear
+                    borderColor: '#8B5CF6', // Violet
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    pointBackgroundColor: ['#FCD34D', '#EF4444', '#1F2937', '#10B981', '#9CA3AF'], // Day colors
+                    pointBorderColor: '#fff',
+                    pointRadius: 8,
+                    pointHoverRadius: 10,
+                    tension: 0.4, // Smooth curve
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: '元気度 (%)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: commonPluginConfig
+            }
+        });
+
+        // --- Chart 2: Monday (Pie Chart) ---
+        // Showing composition of "Monday Mood" -> Yellow heals the blue parts
+        const ctxMon = document.getElementById('mondayChart').getContext('2d');
+        new Chart(ctxMon, {
+            type: 'doughnut',
+            data: {
+                labels: wrapLabel('胃腸の疲れ (Stomach Load) 週末の遊び疲れ (Weekend Lag) これからの期待 (Hope)'), 
+                // Manual split for demo since wrapping function splits strictly
+                labels: ['胃腸の疲れ (Stomach)', '週末の遊び疲れ (Lag)', '回復パワー (Yellow)'],
+                datasets: [{
+                    data: [30, 30, 40],
+                    backgroundColor: [
+                        '#D1D5DB', // Grey
+                        '#9CA3AF', // Darker Grey
+                        '#FCD34D'  // Yellow (The Solution)
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    ...commonPluginConfig,
+                    title: {
+                        display: true,
+                        text: '月曜日の体調内訳',
+                        font: { family: "'Noto Sans JP', sans-serif", size: 14 }
+                    }
+                }
+            }
+        });
+
+        // --- Chart 3: Tuesday (Bar Chart) ---
+        // Comparing Motivation levels
+        const ctxTue = document.getElementById('tuesdayChart').getContext('2d');
+        new Chart(ctxTue, {
+            type: 'bar',
+            data: {
+                labels: ['通常の日 (Normal)', '火曜日 (Red Power)'],
+                datasets: [{
+                    label: 'やる気 (Motivation)',
+                    data: [50, 95],
+                    backgroundColor: ['#E5E7EB', '#EF4444'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    ...commonPluginConfig,
+                    legend: { display: false } // Hide legend for simple bar
+                }
+            }
+        });
+
+        // --- Chart 4: Wednesday (Gauge/Doughnut) ---
+        // Showing Battery Recharge status
+        const ctxWed = document.getElementById('wednesdayChart').getContext('2d');
+        new Chart(ctxWed, {
+            type: 'doughnut',
+            data: {
+                labels: ['充電完了 (Charged)', '要充電 (Need Rest)'],
+                datasets: [{
+                    data: [60, 40],
+                    backgroundColor: ['#1F2937', '#E5E7EB'], // Black vs Grey
+                    circumference: 180,
+                    rotation: 270,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...commonPluginConfig,
+                    title: {
+                        display: true,
+                        text: '週の折り返しバッテリー',
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // --- Chart 5: Thursday (Radar Chart) ---
+        // Showing Stress vs Growth vs Relaxation
+        const ctxThu = document.getElementById('thursdayChart').getContext('2d');
+        new Chart(ctxThu, {
+            type: 'radar',
+            data: {
+                labels: ['イライラ (Stress)', 'リラックス (Relax)', '成長 (Growth)', '目の疲れ (Eye Strain)', '柔軟性 (Flexibility)'],
+                datasets: [{
+                    label: '青色効果なし',
+                    data: [80, 20, 30, 90, 20],
+                    borderColor: '#9CA3AF',
+                    borderDash: [5, 5],
+                    backgroundColor: 'rgba(156, 163, 175, 0.2)'
+                }, {
+                    label: '青色効果あり (Thursday)',
+                    data: [30, 90, 80, 40, 80],
+                    borderColor: '#10B981', // Emerald
+                    backgroundColor: 'rgba(16, 185, 129, 0.4)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        pointLabels: {
+                            font: { size: 10 }
+                        }
+                    }
+                },
+                plugins: commonPluginConfig
+            }
+        });
+
+        // --- Chart 6: Friday (Polar Area) ---
+        // Showing elements of Clarity
+        const ctxFri = document.getElementById('fridayChart').getContext('2d');
+        new Chart(ctxFri, {
+            type: 'polarArea',
+            data: {
+                labels: ['清潔感 (Clean)', '決断力 (Decision)', 'バリア機能 (Barrier)', '呼吸の深さ (Breath)'],
+                datasets: [{
+                    data: [90, 85, 80, 75],
+                    backgroundColor: [
+                        'rgba(243, 244, 246, 0.9)', // Very Light Grey
+                        'rgba(209, 213, 219, 0.8)', // Light Grey
+                        'rgba(156, 163, 175, 0.7)', // Grey
+                        'rgba(107, 114, 128, 0.6)'  // Darker Grey
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: { grid: { color: '#E5E7EB' } }
+                },
+                plugins: commonPluginConfig
+            }
+        });
+    </script>
+</body>
+</html>
